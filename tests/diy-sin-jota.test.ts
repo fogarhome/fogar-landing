@@ -3,7 +3,9 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { ARTICULOS } from "@/content/fogar/diy/registro";
 
-// Todo se llama Fogar: ni en el fuente ni en lo que queda tras interpolar enlaces (REPOS, PROTOCOLO).
+// Todo se llama Fogar: ni en el fuente ni en lo que queda tras interpolar enlaces (REPOS, PROTOCOLO). Única excepción
+// en lo resuelto: la dirección de los repos aún sin renombrar en GitHub (ver lib/repos.ts); el texto del enlace dice fogar-*.
+const repoSinMigrar = /github\.com\/fogarhome\/jota-(transcriber|speaker|wake-trainer)\b/g;
 const raiz = path.resolve(__dirname, "..");
 const dir = path.join(raiz, "content/fogar/diy");
 const fuentes = [
@@ -18,7 +20,7 @@ describe("DIY sin Jota", () => {
   });
 
   it("el contenido resuelto tampoco", () => {
-    const todo = JSON.stringify(ARTICULOS);
+    const todo = JSON.stringify(ARTICULOS).replace(repoSinMigrar, "");
     expect(todo).not.toMatch(/jota/i);
     expect(todo).toContain("fogar-gateway");
   });

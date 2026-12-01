@@ -39,7 +39,6 @@
       "clientesLabel": "Clients",
       "clientes": [
         "Fogar TV",
-        "Voice client",
         "Web panel"
       ],
       "tuCliente": "Your client",
@@ -55,7 +54,7 @@
         ]
       ],
       "tuHerramienta": "Your tool",
-      "nota": "Fogar TV and the voice client (macOS only, for now) already work. The web panel will be the main interface.",
+      "nota": "Fogar TV already works. The web panel will be the main interface.",
       "recorrido": "A walk through a living room: a stone fireplace with a fire and a TV above it, a speaker, an oak shelf with a lamp, a radio, a clock and a notebook, and a plain wall.",
       "teleSr": "The TV shows Fogar TV: the time, the date, a timer and what's playing. A line of light writes “Fogar” and follows the walk.",
       "lineaLabel": "Fogar's living line",
@@ -72,7 +71,7 @@
         "copiar": "Copy",
         "copiado": "Copied",
         "requisitos": "It needs Linux with user systemd and <openclaw>OpenClaw</openclaw> 2026.6.11 or later, on the same machine or over an SSH tunnel.",
-        "despues": "Then: connect your first client (<tv>Fogar TV</tv> or the <voz>voice client</voz>).",
+        "despues": "Then: connect your first client, <tv>Fogar TV</tv>.",
         "diy": "What we've built, in DIY",
         "como": "How it's made",
         "terminal": "Terminal"
@@ -109,8 +108,7 @@
         "piezas": {
           "gateway": "the gateway",
           "transcriber": "the transcription",
-          "speaker": "the voice",
-          "voice": "the voice client"
+          "speaker": "the voice"
         }
       },
       "puertas": {
@@ -130,7 +128,7 @@
           ],
           [
             "All the code on GitHub",
-            "Every piece of Fogar is a public repository: gateway, transcription, voice and client."
+            "Fogar's open pieces are public repositories: gateway, transcription and voice."
           ]
         ]
       },
@@ -152,11 +150,6 @@
           [
             "Fogar TV",
             "The TV, with the remote on your phone",
-            "hoy"
-          ],
-          [
-            "Voice client",
-            "macOS, for now",
             "hoy"
           ],
           [

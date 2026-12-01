@@ -77,7 +77,7 @@ export async function Resto() {
   const entradas = diyIndice(await getLocale()).entradas.slice(0, 3); // ya vienen de la más nueva a la más antigua
   const filas = t.raw("usas.filas") as [string, string][];
   const puertas = t.raw("puertas.items") as [string, string][];
-  const piezas = (["gateway", "transcriber", "speaker", "voice"] as const).map((k) => [REPOS[k], t(`casa.piezas.${k}`)] as const);
+  const piezas = (["gateway", "transcriber", "speaker"] as const).map((k) => [REPOS[k], t(`casa.piezas.${k}`)] as const);
   const flecha = <span aria-hidden className="p-flecha">→</span>;
 
   return (
@@ -96,7 +96,6 @@ export async function Resto() {
             <p className="mt-6 max-w-[44ch] text-[17px] leading-[1.55] p-entra" style={i(3)}>
               {t.rich("instala.despues", {
                 tv: (c) => <Link href="/fogar-tv" className="f-enlace f-foco">{c}</Link>,
-                voz: (c) => <a href={REPOS.voice} className="f-enlace f-foco">{c}</a>,
               })}
             </p>
             <p className="mt-4 flex flex-wrap gap-x-8 gap-y-1 text-[17px] p-entra" style={i(3)}>

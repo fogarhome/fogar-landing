@@ -10,7 +10,7 @@
       "lede": "Electronics, voice, home automation and AI orchestrators, built from open-source pieces. We've tested everything at home, and every article says with which versions.",
       "instala": {
         "titulo": "Install the Fogar gateway",
-        "cuerpo": "On a Linux machine of your own, paste this into a terminal: it downloads the gateway (fogar-gw) from its GitHub releases, installs it and starts onboarding. Fogar TV and the voice client connect afterwards.",
+        "cuerpo": "On a Linux machine of your own, paste this into a terminal: it downloads the gateway (fogar-gw) from its GitHub releases, installs it and starts onboarding. Fogar TV and your other clients connect afterwards.",
         "copiar": "Copy",
         "copiado": "Copied",
         "requisitos": "You need",
@@ -45,7 +45,7 @@
       "volver": "All DIY entries",
       "hilo": {
         "titulo": "The path of a command",
-        "frase": "“OK Fogar, turn off the living room light”",
+        "frase": "“Turn off the living room light”",
         "repetir": "Play the path",
         "pie": "Everything goes through the gateway: the client never talks to the other pieces directly.",
         "nodos": [
@@ -58,7 +58,7 @@
         ]
       },
       "escenario": {"reproducir": "Play the path", "paso": "Step {n} of {total}: {pieza}, {ahora}", "fin": "Path finished"},
-      "montalo": {"titulo": "Set it up", "puertas": "Where to go next", "readme": "fogar-gateway README", "protocolo": "Client protocol", "wake": "fogar-wake-trainer", "voice": "fogar-voice README"},
+      "montalo": {"titulo": "Set it up", "puertas": "Where to go next", "readme": "fogar-gateway README", "protocolo": "Client protocol", "wake": "fogar-wake-trainer"},
       "casa": {
         "titulo": "What runs on your machines and what goes out",
         "red": "Your network",

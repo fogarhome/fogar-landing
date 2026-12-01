@@ -39,7 +39,6 @@
       "clientesLabel": "Clientes",
       "clientes": [
         "Fogar TV",
-        "Cliente de voz",
         "Panel web"
       ],
       "tuCliente": "Tu cliente",
@@ -55,7 +54,7 @@
         ]
       ],
       "tuHerramienta": "Tu herramienta",
-      "nota": "Fogar TV y el cliente de voz (por ahora, solo en macOS) ya funcionan. El panel web será la interfaz principal.",
+      "nota": "Fogar TV ya funciona. El panel web será la interfaz principal.",
       "recorrido": "Recorrido por un salón: chimenea de piedra con lumbre y una tele encima, un altavoz, una balda de roble con lámpara, radio, reloj y libreta, y una pared lisa.",
       "teleSr": "La tele muestra Fogar TV: la hora, la fecha, un temporizador y lo que suena. Una línea de luz escribe «Fogar» y acompaña el recorrido.",
       "lineaLabel": "La línea viva de Fogar",
@@ -72,7 +71,7 @@
         "copiar": "Copiar",
         "copiado": "Copiado",
         "requisitos": "Pide Linux con systemd de usuario y <openclaw>OpenClaw</openclaw> 2026.6.11 o posterior, en el mismo equipo o por túnel SSH.",
-        "despues": "Después: conecta tu primer cliente (<tv>Fogar TV</tv> o el <voz>cliente de voz</voz>).",
+        "despues": "Después: conecta tu primer cliente, <tv>Fogar TV</tv>.",
         "diy": "Lo que hemos montado, en DIY",
         "como": "Cómo está hecho",
         "terminal": "Terminal"
@@ -109,8 +108,7 @@
         "piezas": {
           "gateway": "el gateway",
           "transcriber": "la transcripción",
-          "speaker": "la voz",
-          "voice": "el cliente de voz"
+          "speaker": "la voz"
         }
       },
       "puertas": {
@@ -130,7 +128,7 @@
           ],
           [
             "Todo el código en GitHub",
-            "Cada pieza de Fogar es un repositorio público: gateway, transcripción, voz y cliente."
+            "Las piezas abiertas de Fogar son repositorios públicos: gateway, transcripción y voz."
           ]
         ]
       },
@@ -152,11 +150,6 @@
           [
             "Fogar TV",
             "La tele, con el mando en el móvil",
-            "hoy"
-          ],
-          [
-            "Cliente de voz",
-            "macOS, por ahora",
             "hoy"
           ],
           [

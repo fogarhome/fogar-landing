@@ -2,18 +2,18 @@ import { GITHUB_ORG } from "./github";
 
 /*
  * Todos los enlaces a repos de Fogar que enseña la web, en un solo sitio.
- * Revisar antes de publicar: los marcados «sin migrar» dan 404 hasta que se renombren en GitHub
- * (vault: IA y reglas/Migración Fogar/Migración Fogar.md, sección URGENTE). Comprobado el 2026-11-13.
+ * Los marcados «sin migrar» siguen en GitHub con el nombre antiguo: se enlaza ese, que es el que existe.
+ * Cuando se renombren, GitHub redirige el nombre viejo; entonces se cambian aquí y se quita la excepción del
+ * test que vigila el nombre antiguo. Comprobado el 2026-12-01.
  */
 const repo = (nombre: string) => `${GITHUB_ORG}/${nombre}`;
 
 export const REPOS = {
   gateway: repo("fogar-gateway"), // renombrado
   tv: repo("fogar-tv"), // renombrado
-  voice: repo("fogar-voice"), // sin migrar (hoy con el nombre antiguo)
-  transcriber: repo("fogar-transcriber"), // sin migrar
-  speaker: repo("fogar-speaker"), // sin migrar
-  wakeTrainer: repo("fogar-wake-trainer"), // sin migrar
+  transcriber: repo("jota-transcriber"), // sin migrar
+  speaker: repo("jota-speaker"), // sin migrar
+  wakeTrainer: repo("jota-wake-trainer"), // sin migrar
 } as const;
 
 /** Protocolo del cliente, en el gateway (fijado a un commit para que no se mueva). */

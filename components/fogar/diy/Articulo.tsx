@@ -29,7 +29,6 @@ export async function Articulo({ e: { meta, c }, locale }: { e: Entrada; locale:
   const relacionados = diyRelacionados(locale, meta.slug);
   const puertas = [
     { href: `${REPOS.gateway}#readme`, label: t("montalo.readme") },
-    { href: `${REPOS.voice}#readme`, label: t("montalo.voice") },
     { href: PROTOCOLO, label: t("montalo.protocolo") },
     { href: REPOS.wakeTrainer, label: t("montalo.wake") },
   ];

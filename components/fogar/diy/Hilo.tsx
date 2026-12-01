@@ -9,7 +9,7 @@ const PASO = ["paso-1", "paso-2", "paso-3", "paso-4", "paso-5", "paso-5"];
 const CADENCIA = 900;
 
 /**
- * El hilo: la orden «Ok Fogar…» baja por una línea y cada pieza se enciende al pasar. Arranca una vez al verse.
+ * El hilo: la orden «Apaga la luz del salón» baja por una línea y cada pieza se enciende al pasar. Arranca una vez al verse.
  * «Reproducir» (solo por debajo de 1024 px; arriba lo hace el escenario) se para con el botón, con scroll o al ocultar la pestaña.
  */
 export function Hilo() {

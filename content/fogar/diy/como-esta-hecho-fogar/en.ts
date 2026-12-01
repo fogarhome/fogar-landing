@@ -27,25 +27,19 @@ export const articuloEn: Contenido = {
       toc: "What happens when you talk to it",
       html: `
 <h2>What happens when you talk to Fogar</h2>
-<p>Let's follow one specific sentence: <span class="frase">“OK Fogar, turn off the living room light”</span>. Picture yourself saying it to a device that works as a speaker in the living room, with fogar-voice installed.</p>
+<p>Let's follow one specific sentence: <span class="frase">“Turn off the living room light”</span>. Picture yourself saying it to the living room TV, with Fogar TV.</p>
 
 <section id="paso-1" data-estado="listen">
   <h3>1. The client listens</h3>
-  <p>A client is any device with a microphone or a speaker that talks to Fogar. Today there are two:</p>
-  <ul>
-    <li><strong>Fogar TV</strong>, for the TV. More on it below.</li>
-    <li><strong>fogar-voice</strong>, a very simple, open-source voice client; for now, macOS only. Also covered below.</li>
-  </ul>
-  <p>fogar-voice ships with “OK Nabu” as its wake word. In this example we use “OK Fogar”. If you'd rather use a different word, you can train it with ${a(REPOS.wakeTrainer, "fogar-wake-trainer")}.</p>
-  <p>fogar-voice listens all the time, but it doesn't send any audio. It spots the wake word on the device itself with openWakeWord, an open library built for exactly that. It only starts sending audio once it hears it.</p>
-  <p>Once it hears it, it streams your voice to the gateway in chunks while you're still speaking, over the WebSocket connection it has kept open since it started. It also sends the second and a half before the wake word, so the start of your sentence isn't cut off.</p>
-  <p>How does it know you've finished? With fogar-transcriber, the client decides. fogar-voice treats the sentence as done after a second and a half of silence. A client with a button closes it when you let go. With ElevenLabs, its server is the one that detects the end of the sentence.</p>
+  <p>A client is any device with a microphone, a speaker or a screen that talks to Fogar. Today the main one is Fogar TV, covered below. With Fogar TV, your phone is both remote and microphone: you press the talk button and speak.</p>
+  <p>While you speak, the client streams your voice to the gateway in chunks, over the WebSocket connection it keeps open.</p>
+  <p>How does it know you've finished? With fogar-transcriber, the client decides: one with a button treats the sentence as done when you let go. With ElevenLabs, its server is the one that detects the end of the sentence.</p>
 </section>
 
 <section id="paso-2" data-estado="think">
   <h3>2. The gateway decides whether you get in</h3>
   <p>fogar-gateway is the only way in. Every client has its own key, and the gateway uses it to check that the client is registered and active. If the key isn't valid, the connection is closed right there. If someone disables the client or changes its key, the open session is cut within about ten seconds.</p>
-  <p>The gateway also decides which agent you talk to. An agent is a version of Fogar with its own personality, memory and permissions, and each person creates as many as they like in their orchestrator. Each client can ask for an agent when it connects. If it doesn't ask for one, it gets its default. Whoever runs the gateway can limit which agents each client can reach. The living room speaker, for example, can always go to an agent set up for the house.</p>
+  <p>The gateway also decides which agent you talk to. An agent is a version of Fogar with its own personality, memory and permissions, and each person creates as many as they like in their orchestrator. Each client can ask for an agent when it connects. If it doesn't ask for one, it gets its default. Whoever runs the gateway can limit which agents each client can reach. The living room TV, for example, can always go to an agent set up for the house.</p>
 </section>
 
 <section id="paso-3" data-estado="think">
@@ -79,41 +73,20 @@ export const articuloEn: Contenido = {
   <ul>
     <li><strong>Talking over it.</strong> This is what's known as <em>barge-in</em>. If the client keeps sending audio while Fogar speaks and has this option turned on in the gateway, as soon as the gateway recognises a few of your words it cancels the answer and listens to you.</li>
     <li><strong>With a new sentence.</strong> Even with <em>barge-in</em> turned off, a new, complete sentence cancels the answer in progress and follows the normal path.</li>
-    <li><strong>With a gesture.</strong> The client can cancel the answer whenever it wants. In Fogar TV, by pressing the talk button on your phone again. In fogar-voice, by saying the wake word again while Fogar is answering.</li>
+    <li><strong>With a gesture.</strong> The client can cancel the answer whenever it wants. In Fogar TV, by pressing the talk button on your phone again.</li>
   </ul>
 </section>`,
-    },
-    {
-      id: "fogar-voice",
-      estado: "listen",
-      toc: "fogar-voice, the voice client",
-      html: `
-<h2>fogar-voice, the voice client</h2>
-<p>fogar-voice is Fogar's voice client: it listens for the wake word, sends your voice to the gateway and plays back the answer. It's open source and under active development; for now it only runs on macOS. This is where it runs today:</p>
-<div class="tabla">
-  <table class="compat">
-    <thead><tr><th scope="col">System</th><th scope="col">Status</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">macOS</th><td><span class="si">Supported</span>, with an installer</td></tr>
-      <tr><th scope="row">Android</th><td><span class="no">Not supported yet</span></td></tr>
-      <tr><th scope="row">Linux</th><td><span class="no">Not supported yet</span></td></tr>
-      <tr><th scope="row">Windows</th><td><span class="no">Not supported yet</span></td></tr>
-      <tr><th scope="row">ESP32</th><td><span class="no">No client yet</span> for microcontrollers like the ESP32</td></tr>
-    </tbody>
-  </table>
-</div>
-<p>How to install it on each system is in the ${a(`${REPOS.voice}#readme`, "fogar-voice README")}.</p>`,
     },
     {
       id: "tele",
       estado: "speak",
       toc: "The TV with Fogar TV",
       html: `
-<h2>Another client: the TV with Fogar TV</h2>
+<h2>The TV with Fogar TV</h2>
 <p>Fogar TV turns your TV into a Fogar client. You need a mini PC or an old laptop plugged into the TV over HDMI, plus your phone. Behind it sits the same chain as before: gateway, transcription, orchestrator and synthesis.</p>
-<p>There are two differences from fogar-voice:</p>
+<p>What makes it different:</p>
 <ul>
-  <li><strong>There's no wake word.</strong> Your phone is both remote and microphone: you press the talk button and speak. No app needed. You open a web page, type the code shown on the TV and it's paired.</li>
+  <li><strong>No wake word and no app.</strong> Your phone is both remote and microphone. You open a web page, type the code shown on the TV and it's paired.</li>
   <li><strong>You can see what Fogar is doing.</strong> The TV shows what you said and whether Fogar is listening, thinking, using a tool or speaking.</li>
 </ul>
 <p>If you're watching a series and ask “where was this filmed?”, your question appears on screen, then “Looking up the location”, and then the answer. The series keeps playing.</p>`,
@@ -130,7 +103,6 @@ export const articuloEn: Contenido = {
       <tr><th scope="row">fogar-gateway</th><td data-label="What it does">Front door: keys, sessions, agents and voice coordination</td><td data-label="Technology">Python, FastAPI, WebSocket</td><td data-label="Code">${a(REPOS.gateway, "fogar-gateway")}</td></tr>
       <tr><th scope="row">fogar-transcriber</th><td data-label="What it does">Live speech to text</td><td data-label="Technology">C++, whisper.cpp, CUDA (optional)</td><td data-label="Code">${a(REPOS.transcriber, "fogar-transcriber")}</td></tr>
       <tr><th scope="row">fogar-speaker</th><td data-label="What it does">Live text to speech</td><td data-label="Technology">Python, Kokoro ONNX</td><td data-label="Code">${a(REPOS.speaker, "fogar-speaker")}</td></tr>
-      <tr><th scope="row">fogar-voice</th><td data-label="What it does">Voice client (macOS for now)</td><td data-label="Technology">Python, openWakeWord</td><td data-label="Code">${a(REPOS.voice, "fogar-voice")}</td></tr>
       <tr><th scope="row">fogar-wake-trainer</th><td data-label="What it does">Trains wake words</td><td data-label="Technology">Python, openWakeWord</td><td data-label="Code">${a(REPOS.wakeTrainer, "fogar-wake-trainer")}</td></tr>
       <tr><th scope="row">OpenClaw</th><td data-label="What it does">Orchestrator: reasoning, memory, tools, agents</td><td data-label="Technology">Node.js, TypeScript</td><td data-label="Code">${a("https://github.com/openclaw/openclaw", "openclaw")}</td></tr>
     </tbody>
@@ -185,6 +157,7 @@ export const articuloEn: Contenido = {
     },
   ],
   registro: [
+    ["2026-12-01", "fogar-voice retired: the example now uses Fogar TV, and repo links point to their current names on GitHub."],
     ["2026-11-13", "Names and tested versions updated."],
     ["2026-10-27", "First version."],
   ],

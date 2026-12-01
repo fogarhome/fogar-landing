@@ -10,7 +10,7 @@
       "lede": "Electrónica, voz, domótica y orquestadores de IA, con piezas de código abierto. Todo lo hemos probado en casa y cada artículo dice con qué versiones.",
       "instala": {
         "titulo": "Instala el gateway de Fogar",
-        "cuerpo": "En una máquina tuya con Linux, pega esto en una terminal: descarga el gateway (fogar-gw) de sus releases en GitHub, lo instala y lanza el onboarding. Fogar TV y el cliente de voz se conectan después.",
+        "cuerpo": "En una máquina tuya con Linux, pega esto en una terminal: descarga el gateway (fogar-gw) de sus releases en GitHub, lo instala y lanza el onboarding. Fogar TV y tus otros clientes se conectan después.",
         "copiar": "Copiar",
         "copiado": "Copiado",
         "requisitos": "Necesitas",
@@ -45,7 +45,7 @@
       "volver": "Todas las entradas de DIY",
       "hilo": {
         "titulo": "Recorrido de una orden",
-        "frase": "«Ok Fogar, apaga la luz del salón»",
+        "frase": "«Apaga la luz del salón»",
         "repetir": "Reproducir el recorrido",
         "pie": "Todo pasa por el gateway: el cliente nunca habla directamente con las otras piezas.",
         "nodos": [
@@ -58,7 +58,7 @@
         ]
       },
       "escenario": {"reproducir": "Reproducir el recorrido", "paso": "Paso {n} de {total}: {pieza}, {ahora}", "fin": "Recorrido terminado"},
-      "montalo": {"titulo": "Móntalo", "puertas": "Por dónde seguir", "readme": "README de fogar-gateway", "protocolo": "Protocolo del cliente", "wake": "fogar-wake-trainer", "voice": "README de fogar-voice"},
+      "montalo": {"titulo": "Móntalo", "puertas": "Por dónde seguir", "readme": "README de fogar-gateway", "protocolo": "Protocolo del cliente", "wake": "fogar-wake-trainer"},
       "casa": {
         "titulo": "Qué corre en tus máquinas y qué sale hacia fuera",
         "red": "Tu red",

@@ -16,7 +16,7 @@ const PIEZAS: Pieza[] = ["cliente", "gateway", "transcripcion", "orquestador", "
 const MAPA: Record<string, Pieza[]> = {
   resumen: PIEZAS, recorrido: ["cliente"],
   "paso-1": ["cliente"], "paso-2": ["gateway"], "paso-3": ["transcripcion"], "paso-4": ["orquestador"], "paso-5": ["sintesis", "cliente"],
-  cortar: ["cliente", "gateway"], "fogar-voice": ["cliente"], tele: ["cliente"],
+  cortar: ["cliente", "gateway"], tele: ["cliente"],
   abierto: PIEZAS, "por-que": PIEZAS, casa: PIEZAS, "home-assistant": PIEZAS, limites: PIEZAS,
   montalo: [],
 };
