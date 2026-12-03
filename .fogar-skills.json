@@ -1,0 +1,14 @@
+{
+  "sets": [
+    "ponytail",
+    "review",
+    "security",
+    "nextjs",
+    "design",
+    "motion",
+    "web",
+    "taste"
+  ],
+  "exclude": [],
+  "adopt": []
+}
