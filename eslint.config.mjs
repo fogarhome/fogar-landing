@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Skills copiadas de fogar-skills (sync semanal): no son código de la web.
+    ".agents/**",
+    ".claude/**",
   ]),
 ]);
 

@@ -1,0 +1,20 @@
+# Release común de fogarhome (fogarhome/.github): versión, CHANGELOG, tag y GitHub Release.
+# Sin ficheros: la web la compila y despliega Vercel; el build se comprueba en el CI.
+name: release
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  release:
+    uses: fogarhome/.github/.github/workflows/release.yml@main
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    with:
+      version-cmd: npm version --ignore-scripts --no-git-tag-version --allow-same-version "$VERSION"
+      commit-assets: CHANGELOG.md package.json
