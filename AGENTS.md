@@ -33,6 +33,7 @@ there. This repo's own skills are edited in `.claude/skills/` and mirrored to `.
 - **Planning or judging tests** → testing-strategy; property-based-testing for parsers/serialisers/state machines; mutation-testing to check tests can fail
 - **React / Next.js components and data fetching** → vercel-react-best-practices, vercel-composition-patterns
 - **Any code change (always on)** → Ponytail rules below: smallest complete change; ponytail-review on diffs, ponytail-audit / ponytail-debt for bloat
+- **Designing a new UI piece or a visible change to one** → design-flow: diverge into real prototypes, critique with fixed lenses, the human chooses in a review room, then distil and build
 - **Building or reshaping UI** → impeccable (shape → craft → polish) with no-ui-slop; uxkin-research for real-app references; learn-taste to capture what the user likes
 - **Marketing / company web pages** → design-taste-frontend (its checker gate must pass), plus impeccable
 - **Motion, transitions, gestures** → emil-design-eng for principles; animate / choreograph to build; review-animations and animation-performance to check; remove-animations for reduced motion
@@ -58,6 +59,7 @@ and have them challenge each other's findings before reporting.
 | `break-ui` | shared | Try to break a piece of UI by feeding it worst-case data — long names, unbreakable emails, one-letter names, missing fields, huge counts, zero items, long labels, non-Latin text, emoji, extreme numbers — then render… |
 | `choreograph` | shared | Coordinate several elements that animate together — decide what moves, in what order, how much they overlap, and what stays still — so a group reads as one intentional motion instead of a pile of separate animations.… |
 | `code-review` | shared | Review code changes for security, performance, and correctness. Trigger with a PR URL or diff, "review this before I merge", "is this code safe?", or when checking a change for N+1 queries, injection risks, missing… |
+| `design-flow` | shared | The one flow for designing any Fogar interface (web panel, TV, Mac, phone), for a new piece or a visible change to an existing one. Diverge into real prototypes, critique them with fixed lenses (taste and anti-AI… |
 | `design-taste-frontend` | shared | tasteskill 2.5.1, the anti-slop frontend skill. Builds professional company websites at the level of figma.com and x.ai: plain copy in a voice of its own, one system, one section per screen, equal edges, real… |
 | `differential-review` | shared | Performs security-focused differential review of code changes. Adapts analysis depth to codebase size, uses git blame for context, calculates blast radius by counting callers, checks test coverage of modified code,… |
 | `emil-design-eng` | shared | Emil Kowalski's design-engineering philosophy for UI polish, component design, animation decisions, and the invisible details that make software feel great. Use when building or reviewing a UI component's… |
