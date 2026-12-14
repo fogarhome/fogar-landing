@@ -7,6 +7,11 @@ updates:
       interval: weekly
     cooldown:
       default-days: 3 # no se proponen versiones publicadas hace menos de 3 días
+    ignore:
+      # typescript-eslint (through eslint-config-next) does not support TypeScript 7 yet and crashes eslint.
+      # Remove this when it does (https://github.com/typescript-eslint/typescript-eslint/issues/10940).
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
     groups:
       npm:
         patterns: ["*"]
