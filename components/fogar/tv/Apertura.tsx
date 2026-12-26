@@ -36,6 +36,7 @@ export function Apertura() {
     const mide = () => {
       vw = innerWidth; vh = esc.clientHeight; u = vw < 768 ? vh * 0.6 : vh; // igual que --u en tv.css
       W = c.offsetWidth; H = c.offsetHeight;
+      // Same numbers as --tg/--thu/--tmin in tv.css (.tv-pista), which give the first paint the same box.
       const estrecho = vw < 768, g = estrecho ? 0 : 48, hueco = estrecho ? 175 : 215;
       const tw = Math.min(vw - 2 * g, ((vh - hueco - 40) * 16) / 9), th = (tw * 9) / 16;
       const ty = Math.max(estrecho ? 12 : 20, (vh - th - hueco) / 2), tx = (vw - tw) / 2;

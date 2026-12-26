@@ -8,7 +8,17 @@
 /* ───────── Bloques 1–3 · la pista con la tele fija ─────────
  * Apertura.tsx escribe en .tv-pista: --tx/--ty/--tw/--th (la caja de la tele en el escenario), --rt (dónde van los
  * rótulos), --z (zoom 0–1), --prog (avance de la pista), --q2, --g, data-paso y data-e (pasos alcanzados). */
-.tv-pista { --z: 0; --prog: 0; --q2: 0; --g: 0; --tx: 16px; --ty: 20px; --tw: 100vw; --th: 56vw; --rt: 70svh; position: relative; }
+.tv-pista { --z: 0; --prog: 0; --q2: 0; --g: 0; --rt: 70svh; position: relative; }
+/* Same geometry as mide() in Apertura.tsx (margin, room for the captions, minimum top), so the first paint already has the
+ * box the JS will write: no layout shift when it hydrates. Keep both in sync. */
+.tv-pista { --tg: 48px; --thu: 215px; --tmin: 20px; }
+@media (max-width: 767px) { .tv-pista { --tg: 0px; --thu: 175px; --tmin: 12px; } }
+.tv-pista {
+  --tw: min(calc(100vw - 2 * var(--tg)), calc((100svh - var(--thu) - 40px) * 16 / 9));
+  --th: calc(var(--tw) * 9 / 16);
+  --ty: max(var(--tmin), calc((100svh - var(--th) - var(--thu)) / 2));
+  --tx: calc((100vw - var(--tw)) / 2);
+}
 .tv-escenario { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--noche); }
 .tv-sala {
   position: absolute; left: 0; top: 0; width: max(100vw, 177.78svh); aspect-ratio: 16 / 9; transform-origin: 0 0;
