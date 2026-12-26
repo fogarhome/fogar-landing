@@ -4,12 +4,12 @@
 // y el bucle llegan desde fuera, y el color sale de los tokens CSS. Si cambia el motor en fogar-brand, se vuelve a copiar.
 // No se edita a mano salvo esas costuras (marcadas «costura»).
 
+// costura: la palabra no depende de las opciones, así que se calcula una sola vez por página y la comparten todas las líneas.
+let PALABRA=null;
 /**
  * @param {HTMLCanvasElement} cv
  * @param {{ reduce?: boolean, paleta?: Record<string,string>, halo?: number, humo?: string|null, giro?: number }} [opts]
  */
-// costura: la palabra no depende de las opciones, así que se calcula una sola vez por página y la comparten todas las líneas.
-let PALABRA=null;
 export function crearLineaViva(cv, opts = {}) {
 /* ===== Motor de linea-viva/index.html (séptima vuelta), copiado sin cambios: modelo y trazo ===== */
 /* ================= La palabra: un solo trazo de Bézier sobre Sacramento (base 250, altura x 197) ================= */
@@ -33,10 +33,10 @@ const OGAR=[["link",null],
   ["tail",`C 441 253 455 254 466 245 C 475 237 484 218 491 200`]   // cola afilada que sube hasta la altura x
 ];
 const slant=([x,y])=>[x+SL*(250-y),y];
-/* costura: muestreo sin el DOM. getPointAtLength cuesta decenas de µs por llamada en Chrome y aquí hay miles (segundos en un móvil).
+/* costura: muestreo sin el DOM. getPointAtLength cuesta ~100 µs por llamada en Chrome y aquí hay miles (segundos en un móvil).
    Los trazos solo usan «M x y» y cúbicas «C» absolutas: cada cúbica se aproxima con 64 cuerdas para medir la longitud y el punto
-   se evalúa sobre la curva, igual que hace el navegador (Skia) pero con una tolerancia más fina. */
-function svgLen(d){ const v=d.match(/-?\d*\.?\d+/g).map(Number); if(!/^\s*M[^MLHVQSTAZmlhvqcstaz]*$/.test(d)||(v.length-2)%6) throw new Error("trazo no soportado: "+d);
+   se evalúa sobre la curva, como hace el navegador (Skia). */
+function svgLen(d){ const v=(d.match(/-?\d*\.?\d+/g)||[]).map(Number); if(!/^MC+$/.test(d.replace(/[^A-Za-z]/g,""))||v.length<8||(v.length-2)%6) throw new Error("trazo no soportado: "+d);
   const S=64, cu=[], len=[0], ts=[]; let x=v[0], y=v[1], px=x, py=y;
   for(let k=2;k<v.length;k+=6){ const c=[x,y,...v.slice(k,k+6)]; for(let j=1;j<=S;j++){ const t=j/S, u=1-t, a=u*u*u, b=3*u*u*t, e=3*u*t*t, f=t*t*t;
       const qx=a*c[0]+b*c[2]+e*c[4]+f*c[6], qy=a*c[1]+b*c[3]+e*c[5]+f*c[7]; len.push(len[len.length-1]+Math.hypot(qx-px,qy-py)); cu.push(c); ts.push(t); px=qx; py=qy; }
