@@ -32,9 +32,10 @@ pnpm build && pnpm start                                         # para medir: n
 
 ## Trabajo con subagentes
 
-- A cada subagente: un objetivo, sus archivos, qué queda fuera, cómo se comprueba que está hecho y qué debe devolver.
-- Leer, medir y revisar se reparte sin límite. Dos agentes no editan a la vez el mismo archivo; `ScrollSequence.tsx`, `secuencia.ts` y `direcciones/d/` cuentan como una sola unidad.
-- Quien escribe un cambio no lo revisa. Agentes del repo (`.claude/agents/`): `perf-investigator` (mide y no toca el producto), `implementer` (en su worktree) y `change-reviewer` (intenta tumbar el cambio y sus cifras).
-- Una mejora de velocidad lleva antes y después con el mismo guion, la misma máquina y el mismo perfil (móvil y escritorio): LCP, INP, CLS, JS transferido, bytes de imagen y fotogramas largos al hacer scroll. Sin ganancia medida no hay cambio.
+- Tú decides si usas subagentes, cuántos, de qué tipo y con qué instrucciones. No hay una lista fija de papeles.
+- Dile a cada uno el objetivo, sus archivos, qué queda fuera, cómo se comprueba que está hecho y qué debe devolver.
+- Dos agentes no editan a la vez el mismo archivo: usa worktrees. `ScrollSequence.tsx`, `secuencia.ts` y `direcciones/d/` cuentan como una sola unidad.
+- Antes de una PR, alguien que no escribió el cambio intenta demostrar que está mal.
+- El trabajo de velocidad sigue [`RENDIMIENTO.md`](RENDIMIENTO.md): cómo se mide y qué cuenta como mejora.
 
 @AGENTS.md
