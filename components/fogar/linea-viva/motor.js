@@ -8,6 +8,8 @@
  * @param {HTMLCanvasElement} cv
  * @param {{ reduce?: boolean, paleta?: Record<string,string>, halo?: number, humo?: string|null, giro?: number }} [opts]
  */
+// costura: la palabra no depende de las opciones, así que se calcula una sola vez por página y la comparten todas las líneas.
+let PALABRA=null;
 export function crearLineaViva(cv, opts = {}) {
 /* ===== Motor de linea-viva/index.html (séptima vuelta), copiado sin cambios: modelo y trazo ===== */
 /* ================= La palabra: un solo trazo de Bézier sobre Sacramento (base 250, altura x 197) ================= */
@@ -54,7 +56,7 @@ function build(n){
   return {pts:out,idx};
 }
 const N=600, W=1000, H=420, STROKE=4.4, TIP=0.8;
-const B=build(N), RAW=B.pts, IDX=B.idx;
+const B=PALABRA??=build(N), RAW=B.pts, IDX=B.idx; // costura: una vez por página
 const box=pts=>pts.reduce((b,[x,y])=>[Math.min(b[0],x),Math.min(b[1],y),Math.max(b[2],x),Math.max(b[3],y)],[1e9,1e9,-1e9,-1e9]);
 const bb=box(RAW), SC=Math.min(800/(bb[2]-bb[0]),372/(bb[3]-bb[1])), CX=500, CY=214;
 const fit=([x,y])=>[CX+(x-(bb[0]+bb[2])/2)*SC, CY+(y-(bb[1]+bb[3])/2)*SC];
