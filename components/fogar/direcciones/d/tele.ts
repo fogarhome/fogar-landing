@@ -144,7 +144,7 @@ export function crearTele({ ancho = 1280, reduce = false, textos = TEXTOS_ES }: 
     mancha(1500 + 140 * Math.cos(t / 9.7), 260 + 90 * Math.sin(t / 9.7), 1520, mix(LUZ_BASE[0], LUZ_MUSICA[0], musica), tope, 0.8);
     mancha(860 + 120 * Math.sin(t / 13.2), 880 + 60 * Math.cos(t / 13.2), 1400, mix(LUZ_BASE[1], LUZ_MUSICA[1], musica), tope, 0.8);
     if (fa > 0.01) mancha(rect.x + rect.w / 2, rect.y + rect.w * 0.21, 1040, stops[1], fa * 0.42 * (0.55 + 0.45 * nivel), 300 / 520);
-    x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.imageSmoothingQuality = "high";
+    x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.imageSmoothingQuality = "low"; // soft 480×270 gradient: "high" is several times slower on a software 2D canvas for ≤1/255 difference (little gain when accelerated)
     x.drawImage(fondo, 0, 0, W, H);
     x.setTransform(K, 0, 0, K, 0, 0);
     x.textBaseline = "alphabetic";
