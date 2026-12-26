@@ -1,6 +1,6 @@
 # fogar-landing
 
-La web pública de Fogar: Next 16 (App Router), React 19, Tailwind 4, next-intl, GSAP y three.js. La despliega Vercel al mergear en `main`. Specs, decisiones y estado están en el vault de Obsidian, no aquí.
+The public Fogar website: Next 16 (App Router), React 19, Tailwind 4, next-intl and three.js. Vercel deploys it when merging to `main`. Specs, decisions and status live in the Obsidian vault, not here.
 
 ## Comandos
 
