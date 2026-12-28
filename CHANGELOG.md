@@ -1,3 +1,11 @@
+# Changelog
+
+## [1.0.1](https://github.com/fogarhome/fogar-landing/compare/v1.0.0...v1.0.1) (2026-12-28)
+
+### Performance Improvements
+
+* **web:** first load and scroll without blocking, decode loop fix, lighter font and 404 ([#25](https://github.com/fogarhome/fogar-landing/issues/25)) ([a50ebe3](https://github.com/fogarhome/fogar-landing/commit/a50ebe30a46138dd63c8c4b9d2f9d73209a07928)), references [#418](https://github.com/fogarhome/fogar-landing/issues/418)
+
 ## 1.0.0 (2026-12-06)
 
 ### Features
