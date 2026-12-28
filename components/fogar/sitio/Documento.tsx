@@ -3,7 +3,8 @@ import { Figtree, Unbounded } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "@/app/globals.css";
 
-const unbounded = Unbounded({ variable: "--font-unbounded", subsets: ["latin"], display: "swap" });
+// Only weight 400 is used (checked on every page in both modes): the static file is 20 KB instead of the 51 KB variable one.
+const unbounded = Unbounded({ weight: "400", variable: "--font-unbounded", subsets: ["latin"], display: "swap" });
 const figtree = Figtree({ variable: "--font-figtree", subsets: ["latin"], display: "swap" });
 
 /** <html> y <body> del sitio. Lo pinta el layout de [locale] (lang sin JS) y el 404 de fuera de idioma. */

@@ -5,7 +5,8 @@ import path from "node:path";
 export default defineConfig({
   plugins: [react()],
   test: {
-    environment: "jsdom",
+    // Solo los tests de componentes necesitan DOM: lo piden con `// @vitest-environment jsdom` (crear jsdom era el 75 % del tiempo).
+    environment: "node",
     globals: true,
     setupFiles: ["./tests/setup.ts"],
     // Skills copiadas de fogar-skills (sync semanal): traen tests de node:test, no de vitest.

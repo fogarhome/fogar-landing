@@ -104,7 +104,9 @@ export default function ScrollSequence({ scrollId, count, src, onPaint, mapa, pr
       for (const j of sobran(frames.flatMap((f, k) => (f ? [k] : [])), target, dir, count, i)) { frames[j]!.close(); frames[j] = null; }
       if (cur !== target) { last = now; raf = requestAnimationFrame(tick); } else last = 0;
     };
-    const schedule = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    // Desmontado, nada vuelve a programar el bucle: al salir por un enlace, el scroll a 0 de la navegación llega antes de la
+    // limpieza y lanza decodificaciones que, al terminar, lo reabrirían para siempre.
+    const schedule = () => { if (alive && !raf) raf = requestAnimationFrame(tick); };
 
     const resize = () => {
       const dpr = Math.min(devicePixelRatio, 2);

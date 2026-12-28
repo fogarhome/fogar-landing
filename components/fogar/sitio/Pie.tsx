@@ -37,7 +37,8 @@ export function Pie({ idiomaHref }: { idiomaHref?: string } = {}) {
         </nav>
       </div>
       <div className="f-ancho flex items-center justify-between gap-6 border-t border-[color:var(--veta)] py-5 text-[13px] text-[color:var(--hueso-tenue)]">
-        <p>© {new Date().getFullYear()} Fogar</p>
+        {/* Static pages: the year is baked in at build time and may differ from the browser clock; keep the server text. */}
+        <p suppressHydrationWarning>© {new Date().getFullYear()} Fogar</p>
         <Idioma href={idiomaHref} />
       </div>
     </footer>
