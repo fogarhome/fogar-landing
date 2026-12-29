@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.2](https://github.com/fogarhome/fogar-landing/compare/v1.0.1...v1.0.2) (2026-12-29)
+
+### Bug Fixes
+
+* **sitio:** render Vercel Analytics only in production builds ([#26](https://github.com/fogarhome/fogar-landing/issues/26)) ([522b61e](https://github.com/fogarhome/fogar-landing/commit/522b61e9269d46f8da450245a95f62efbfe50e36))
+
 ## [1.0.1](https://github.com/fogarhome/fogar-landing/compare/v1.0.0...v1.0.1) (2026-12-28)
 
 ### Performance Improvements
