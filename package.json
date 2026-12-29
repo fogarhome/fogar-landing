@@ -1,6 +1,6 @@
 {
   "name": "fogar-landing",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "packageManager": "pnpm@10.29.1",
   "engines": {

@@ -13,7 +13,7 @@ export function Documento({ lang, children }: { lang: string; children: ReactNod
     <html lang={lang} className={`${unbounded.variable} ${figtree.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         {children}
-        <Analytics />
+        {process.env.NODE_ENV === "production" && <Analytics />}
       </body>
     </html>
   );
