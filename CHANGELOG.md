@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.0](https://github.com/fogarhome/fogar-landing/compare/v1.0.2...v1.1.0) (2027-01-01)
+
+### Features
+
+* **sitio:** move the site to fogarhome.com ([#28](https://github.com/fogarhome/fogar-landing/issues/28)) ([1e4fbf9](https://github.com/fogarhome/fogar-landing/commit/1e4fbf936816c275a7ddaf10e1a9bc1e6c9a29b9))
+
 ## [1.0.2](https://github.com/fogarhome/fogar-landing/compare/v1.0.1...v1.0.2) (2026-12-29)
 
 ### Bug Fixes
