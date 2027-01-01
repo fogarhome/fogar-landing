@@ -10,8 +10,8 @@ import { Idioma } from "./Idioma";
 import { Logo } from "./Logo";
 
 /*
- * Pie común. Decidido por Sito (plan JLD 2026-11-13, §5): sin lista de espera ni línea de equipo, solo enlaces;
- * el correo se queda el actual (lib/contact.ts) y cambia al final de la migración.
+ * Pie común. Decidido por Sito (plan JLD 2026-11-13, §5): sin lista de espera ni línea de equipo, solo enlaces
+ * y el correo (lib/contact.ts).
  */
 export function Pie({ idiomaHref }: { idiomaHref?: string } = {}) {
   const t = useTranslations("sitio");
