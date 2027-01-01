@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { routing } from "@/i18n/routing";
 
 /** Dominio de producción: canonical, hreflang, sitemap y JSON-LD apuntan siempre aquí (también en desarrollo). */
-export const SITIO = "https://jota-project.com";
+export const SITIO = "https://fogarhome.com";
 
 type Locale = (typeof routing.locales)[number];
 
